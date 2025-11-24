@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.dicegame'
+version = '1.0.0'
+sourceCompatibility = '11'
+
+repositories {
+    mavenCentral()
+}
+
+application {
+    mainClass = 'com.dicegame.Main'
+}
+
+jar {
+    manifest {
+        attributes(
+            'Main-Class': 'com.dicegame.Main'
+        )
+    }
+}
+
+task runGame(type: JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.dicegame.Main'
+}
